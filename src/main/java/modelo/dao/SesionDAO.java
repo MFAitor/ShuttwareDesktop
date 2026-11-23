@@ -76,11 +76,12 @@ public class SesionDAO {
 
     //Metodo que resuelve el estado de una sesion pendiente
     public void resolver(Connection conn, int id, String decision) throws SQLException {
-        String consulta = "CALL resolver_sesion(?, ?)";
-        PreparedStatement stat = conn.prepareStatement(consulta);
-        stat.setInt(1, id);
-        stat.setString(2, decision);
-        stat.execute();
+        String sql = "CALL resolver_sesion(?, ?)";
+        try (PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setInt(1, id);
+            ps.setString(2, decision);
+            ps.execute();
+        }
     }
 
     //Metodo que consige las fechas de las sesiones existentes

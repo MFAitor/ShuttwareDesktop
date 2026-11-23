@@ -7,7 +7,10 @@ package vista;
 import controlador.controladorPrincipal;
 import controlador.idioma;
 import java.awt.CardLayout;
+import java.awt.Color;
 import java.awt.Container;
+import java.awt.Graphics;
+import java.awt.RenderingHints;
 import java.awt.event.FocusAdapter;
 import javax.swing.BorderFactory;
 import javax.swing.ButtonGroup;
@@ -96,7 +99,7 @@ public class vistaCliente extends javax.swing.JFrame {
         setDefaultCloseOperation(DISPOSE_ON_CLOSE);
     }
 
-    private Border bordeCampo(java.awt.Color color) {
+    private Border bordeCampo(Color color) {
         return BorderFactory.createCompoundBorder(
                 new LineBorder(color, 1, true),
                 BorderFactory.createEmptyBorder(6, 10, 6, 10));
@@ -254,11 +257,11 @@ public class vistaCliente extends javax.swing.JFrame {
         }
 
         @Override
-        protected void paintComponent(java.awt.Graphics g) {
+        protected void paintComponent(Graphics g) {
             java.awt.Graphics2D g2 = (java.awt.Graphics2D) g.create();
-            g2.setRenderingHint(java.awt.RenderingHints.KEY_ANTIALIASING,
-                    java.awt.RenderingHints.VALUE_ANTIALIAS_ON);
-            g2.setColor(new java.awt.Color(255, 255, 255, alfa));
+            g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING,
+                    RenderingHints.VALUE_ANTIALIAS_ON);
+            g2.setColor(new Color(255, 255, 255, alfa));
             g2.fillRoundRect(0, 0, getWidth(), getHeight(), radio, radio);
             g2.dispose();
         }
